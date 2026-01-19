@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter Platform Comparison - Same Skin Community</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: thin;
+        }
+
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        /* Same Skin brand colors */
+        .slide-1 { background: linear-gradient(135deg, #2C1810 0%, #4A2C1F 100%); }
+        .slide-2 { background: #F5E6D3; }
+        .slide-3 { background: #FFFFFF; }
+        .slide-4 { background: #F5E6D3; }
+        .slide-5 { background: #FFFFFF; }
+        .slide-6 { background: #F5E6D3; }
+        .slide-7 { background: #FFFFFF; }
+        .slide-8 { background: linear-gradient(135deg, #2C1810 0%, #4A2C1F 100%); }
+
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 400;
+            color: #2C1810;
+        }
+
+        .slide-1 h1, .slide-1 p, .slide-8 h1, .slide-8 p {
+            color: #F5E6D3;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            text-align: center;
+            color: #D4A574;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(44, 24, 16, 0.1);
+            border-left: 4px solid #2C1810;
+        }
+
+        .card h3 {
+            color: #2C1810;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .card p, .card li {
+            color: #4A2C1F;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #D4A574;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(44, 24, 16, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2C1810;
+            color: #F5E6D3;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #F5E6D3;
+            color: #4A2C1F;
+            font-size: 1.05em;
+        }
+
+        tr:nth-child(even) {
+            background: #FDFBF7;
+        }
+
+        .highlight {
+            background: #FFF9E6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2C1810;
+        }
+
+        .recommendation-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 900px;
+            border: 3px solid #D4A574;
+            box-shadow: 0 6px 30px rgba(44, 24, 16, 0.15);
+        }
+
+        .recommendation-box h3 {
+            color: #2C1810;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-box p {
+            color: #4A2C1F;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: #D4A574;
+            font-size: 0.9em;
+        }
+
+        .brand-line {
+            width: 80px;
+            height: 3px;
+            background: #D4A574;
+            margin: 20px auto;
+        }
+
+        .key-stat {
+            font-size: 3em;
+            font-weight: 300;
+            color: #2C1810;
+            margin: 20px 0;
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide slide-1">
+            <h1>Newsletter Platform Comparison</h1>
+            <div class="brand-line" style="background: #D4A574;"></div>
+            <p class="subtitle">Strategic Analysis for Same Skin Community</p>
+            <div class="slide-number">1 / 8</div>
+        </div>
+
+        <!-- Slide 2: Quick Overview -->
+        <div class="slide slide-2">
+            <h2>Platform Overview</h2>
+            <div class="brand-line"></div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Ghost</h3>
+                    <p><strong>Best For:</strong> Independence & Ethics</p>
+                    <p><strong>Cost:</strong> $9/month</p>
+                    <p class="highlight">0% revenue share</p>
+                </div>
+                <div class="card">
+                    <h3>Substack</h3>
+                    <p><strong>Best For:</strong> Simplicity & Discovery</p>
+                    <p><strong>Cost:</strong> Free</p>
+                    <p>10% revenue share</p>
+                </div>
+                <div class="card">
+                    <h3>Beehiiv</h3>
+                    <p><strong>Best For:</strong> Monetization & Growth</p>
+                    <p><strong>Cost:</strong> $49/month</p>
+                    <p class="highlight">0% revenue share</p>
+                </div>
+                <div class="card">
+                    <h3>Kit</h3>
+                    <p><strong>Best For:</strong> Creators & Courses</p>
+                    <p><strong>Cost:</strong> $33/month</p>
+                    <p class="highlight">0% revenue share</p>
+                </div>
+            </div>
+            <div class="slide-number">2 / 8</div>
+        </div>
+
+        <!-- Slide 3: Financial Impact -->
+        <div class="slide slide-3">
+            <h2>Financial Impact at Scale</h2>
+            <div class="brand-line"></div>
+            <p class="subtitle">Based on 1,000 paid subscribers at $7/month</p>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Annual Cost</th>
+                            <th>Revenue Lost</th>
+                            <th>Net Annual Income</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ghost</strong></td>
+                            <td>$372</td>
+                            <td>$0</td>
+                            <td class="highlight">$83,628</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Substack</strong></td>
+                            <td>$0</td>
+                            <td>$8,400 (10%)</td>
+                            <td>$75,600</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Beehiiv</strong></td>
+                            <td>$1,188</td>
+                            <td>$0</td>
+                            <td class="highlight">$82,812</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kit</strong></td>
+                            <td>$468</td>
+                            <td>$0</td>
+                            <td class="highlight">$83,532</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 30px; text-align: center; font-size: 1.2em; color: #2C1810;">
+                <strong>Savings vs Substack:</strong> <span class="key-stat">$6,300 - $7,800</span> annually
+            </p>
+            <div class="slide-number">3 / 8</div>
+        </div>
+
+        <!-- Slide 4: Content Moderation -->
+        <div class="slide slide-4">
+            <h2>Content Moderation & Values</h2>
+            <div class="brand-line"></div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Ghost</h3>
+                    <ul>
+                        <li>Explicit ban on violence/threats</li>
+                        <li>Open-source transparency</li>
+                        <li>Community-driven governance</li>
+                        <li>Complete editorial independence</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Substack</h3>
+                    <ul>
+                        <li>Historically lenient policies</li>
+                        <li>Criticized for extremist content</li>
+                        <li>Platform-controlled recommendations</li>
+                        <li>Limited transparency</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Beehiiv</h3>
+                    <ul>
+                        <li>Standard content policies</li>
+                        <li>Creator independence focus</li>
+                        <li>No major controversies</li>
+                        <li>Transparent operations</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Kit</h3>
+                    <ul>
+                        <li>Creator-first philosophy</li>
+                        <li>Standard guidelines</li>
+                        <li>Community-focused</li>
+                        <li>Transparent policies</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">4 / 8</div>
+        </div>
+
+        <!-- Slide 5: Key Features Comparison -->
+        <div class="slide slide-5">
+            <h2>Feature Comparison</h2>
+            <div class="brand-line"></div>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Ghost</th>
+                            <th>Substack</th>
+                            <th>Beehiiv</th>
+                            <th>Kit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Design Flexibility</strong></td>
+                            <td class="highlight">Extensive</td>
+                            <td>Minimal</td>
+                            <td>Moderate</td>
+                            <td>Moderate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEO Capabilities</strong></td>
+                            <td class="highlight">Excellent</td>
+                            <td>Poor</td>
+                            <td>Good</td>
+                            <td>Good</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Built-in Discovery</strong></td>
+                            <td>None</td>
+                            <td class="highlight">Yes</td>
+                            <td>Opt-in Boosts</td>
+                            <td>Creator Network</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ad Network</strong></td>
+                            <td>Third-party</td>
+                            <td>No</td>
+                            <td class="highlight">Built-in</td>
+                            <td>Kit Ads</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Ownership</strong></td>
+                            <td class="highlight">Complete</td>
+                            <td>Limited</td>
+                            <td>Standard</td>
+                            <td>Standard</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-number">5 / 8</div>
+        </div>
+
+        <!-- Slide 6: Ghost Deep Dive -->
+        <div class="slide slide-6">
+            <h2>Why Ghost?</h2>
+            <div class="brand-line"></div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Values Alignment</h3>
+                    <ul>
+                        <li>Strict content moderation</li>
+                        <li>Open-source transparency</li>
+                        <li>No algorithmic manipulation</li>
+                        <li>Complete editorial control</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Financial Benefits</h3>
+                    <ul>
+                        <li>Zero revenue sharing</li>
+                        <li>Predictable monthly costs</li>
+                        <li>$6,300+ annual savings vs Substack</li>
+                        <li>Full pricing transparency</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Technical Advantages</h3>
+                    <ul>
+                        <li>Superior SEO performance</li>
+                        <li>Complete data ownership</li>
+                        <li>Fediverse integration</li>
+                        <li>Extensive customization</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Long-term Strategy</h3>
+                    <ul>
+                        <li>Platform independence</li>
+                        <li>Scalable infrastructure</li>
+                        <li>No vendor lock-in</li>
+                        <li>Community-driven development</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">6 / 8</div>
+        </div>
+
+        <!-- Slide 7: Migration Plan -->
+        <div class="slide slide-7">
+            <h2>Migration Overview</h2>
+            <div class="brand-line"></div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>What Transfers</h3>
+                    <ul>
+                        <li>All subscriber data</li>
+                        <li>Complete content archive</li>
+                        <li>Payment information</li>
+                        <li>Subscription tiers</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Timeline</h3>
+                    <ul>
+                        <li>Week 1: Setup & configuration</li>
+                        <li>Week 2: Content migration</li>
+                        <li>Week 3: Testing & refinement</li>
+                        <li>Week 4: Launch</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Support Available</h3>
+                    <ul>
+                        <li>Free migration assistance</li>
+                        <li>Dedicated support team</li>
+                        <li>Step-by-step guidance</li>
+                        <li>Technical troubleshooting</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Risk Mitigation</h3>
+                    <ul>
+                        <li>Zero subscriber loss</li>
+                        <li>Content backup systems</li>
+                        <li>Parallel running option</li>
+                        <li>Rollback capability</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">7 / 8</div>
+        </div>
+
+        <!-- Slide 8: Recommendation -->
+        <div class="slide slide-8">
+            <h1>Recommendation</h1>
+            <div class="brand-line" style="background: #D4A574;"></div>
+            <div class="recommendation-box">
+                <h3>Primary: Ghost</h3>
+                <p>Best alignment with Same Skin's values—strict content moderation, zero revenue sharing, complete independence, and superior SEO. The $6,300+ annual savings at scale provides financial sustainability while maintaining full editorial control.</p>
+                <br>
+                <h3>Alternative: Beehiiv</h3>
+                <p>If advanced monetization tools (built-in ads, digital products) and AI-powered features are priorities, Beehiiv offers the best feature set for high-growth wellness content, despite higher monthly costs.</p>
+            </div>
+            <div class="slide-number">8 / 8</div>
+        </div>
+
+    </div>
+</body>
+</html>
